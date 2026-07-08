@@ -5,6 +5,7 @@ const ctx = canvas.getContext("2d");
 let score = 0;
 let enemies = [];
 let bullets = [];
+let gameOver = false;
 
 const player = {
     x: 250,
@@ -38,7 +39,7 @@ function spawnEnemy() {
     if (!gameOver){
         enemies.push({
             x: Math.random() + 480 + 10,
-            y: 0,
+            y: 20,
             speed: Math.random()*(canvas.width-enemies.y)+20,
             emoji: ["🐺","🐷","🐻"]
         })
@@ -47,6 +48,13 @@ function spawnEnemy() {
 
 setInterval(spawnEnemy,1000);
 
+function update() {
+    if (gameOver) {
+        ctx.font = "50px Courier New";
+        ctx.fillStyle = "red";
+        ctx.fillText("GameOver", 250, 250);
+    }
+}
 //draw player
 ctx.font = "25px Arial";
 ctx.fillText(player.emoji, player.x, player.y);
@@ -55,4 +63,20 @@ ctx.fillText(player.emoji, player.x, player.y);
  for (let i=enemies.length-1; i>=0;i--) {
     enemies[i].y -= enemies[i].speed;
     ctx.fillText(enemies[i].emoji, enemies[i].x, enemies[i].y)
+    //when enemy reaches player
+    if (Math.abs(enemies[i].x-player.x)< 20 && Math.abs(enemies[i].y-player.y)<20) {
+        enemies.splice(i, 1);
+        bullets.splice(i, 1);
+        gamerOver = true;
+        score++;
+        scoreDisplay.textContent = score;
+    }
  }
+
+for (let i = bullets.length-1; i>=0; i--) {
+    bullets[i].y -= 8;
+    ctx.fillText("🦊", bullets[i].x, bullets[i].y);
+    if (bullets[i].y < 0) {
+        bullets.splice(i, 1);
+    }
+}
