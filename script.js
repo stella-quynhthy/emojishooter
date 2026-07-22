@@ -37,13 +37,12 @@ document.addEventListener("click", () => {
 //making enemy
 function spawnEnemy() {
     if (!gameOver){
-        const randomEmojiIndex = Math.floor(Math.random() * enemies.length);
         enemies.push({
-            x: Math.random() + 480 + 10,
-            y: 20,
-            speed: Math.random()*(canvas.width-enemies.y)+20,
-            emoji: ["🐺","🐷","🐻"]
-        })
+            x: Math.random()*(canvas.width-40)+20,
+            y: -20,
+            speed: 2+Math.random()*2,
+            emoji: ["🐺","🐷","🐻"][Math.floor(Math.random() * 3)]
+        });
     }
 }
 
@@ -52,15 +51,26 @@ setInterval(spawnEnemy,1000);
 
 
 function update() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
     if (gameOver) {
         ctx.font = "50px Courier New";
         ctx.fillStyle = "red";
         ctx.fillText("GameOver", 250, 250);
+        ctx.font = "25px Courier New";
+        ctx.fillText("Score: " + score, 250, 300);
+        return;
     }
-
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.font = "25px Arial";
     ctx.fillText(player.emoji, player.x, player.y);
+
+    for (let i = bullets.length-1; i>=0; i--) {
+        bullets[i].y -= 8;
+        ctx.fillText("🦊", bullets[i].x-10, bullets[i].y);
+        if (bullets[i].y < 0) {
+            bullets.splice(i, 1);
+            continue;
+        }
+    }
 
      //draw enemies
     for (let i=enemies.length-1; i>=0;i--) {
@@ -68,28 +78,18 @@ function update() {
         ctx.fillText(enemies[i].emoji, enemies[i].x, enemies[i].y)
         //when enemy reaches player
         if (Math.abs(enemies[i].x-player.x)< 20 && Math.abs(enemies[i].y-player.y)<20) {
-            enemies.splice(i, 1);
-            bullets.splice(i, 1);
-            gamerOver = true;
-            score++;
-            scoreDisplay.textContent = score;
-        }
-        if (enemies[i].y > canvas.height) {
             gameOver = true;
         }
-     }
-
-     for (let i = bullets.length-1; i>=0; i--) {
-        bullets[i].y -= 8;
-        ctx.fillText("🦊", bullets[i].x, bullets[i].y);
-        if (bullets[i].y < 0) {
-            bullets.splice(i, 1);
+         
+        if (enemies[i].y > canvas.height) {
+            enemies.splice(i, 1);
             continue;
         }
-    }
 
-    for (let j = enemies.length-1; j>=0; j--) {
-        if (Math.abs(bullet[j].x - enemies[j].x) < 20 && Math.abs(bullet[j].y - enemies[j].y <20)) {
+    
+
+    for (let j = bullets.length-1; j>=0; j--) {
+        if (Math.abs(bullets[j].x-enemies[i].x) < 20 && Math.abs(bullets[j].y - enemies[j].y <20)) {
             bullets.splice(j, 1);
             enemies.splice(j, 1);
             score++;
@@ -99,5 +99,9 @@ function update() {
     
     }
 }   
+//Score Display
+requestAnimationFrame(update);
+
+}
 
 update();
