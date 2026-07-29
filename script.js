@@ -41,7 +41,7 @@ function spawnEnemy() {
             x: Math.random()*(canvas.width-40)+20,
             y: -20,
             speed: 2+Math.random()*2,
-            emoji: ["🐺","🐷","🐻"][Math.floor(Math.random() * 3)]
+            emoji: ["🐺","🐽","🐻"][Math.floor(Math.random() * 3)]
         });
     }
 }
@@ -54,7 +54,7 @@ function update() {
     if (gameOver) {
         ctx.font = "50px Courier New";
         ctx.fillStyle = "red";
-        ctx.fillText("GameOver", 250, 250);
+        ctx.fillText("Game Over", 130, 250);
         ctx.font = "25px Courier New";
         ctx.fillText("Score: " + score, 250, 300);
         return;
@@ -74,8 +74,9 @@ function update() {
 
      //draw enemies
     for (let i=enemies.length-1; i>=0;i--) {
-        enemies[i].y -= enemies[i].speed;
+        enemies[i].y += enemies[i].speed;
         ctx.fillText(enemies[i].emoji, enemies[i].x, enemies[i].y)
+
         //when enemy reaches player
         if (Math.abs(enemies[i].x-player.x)< 20 && Math.abs(enemies[i].y-player.y)<20) {
             gameOver = true;

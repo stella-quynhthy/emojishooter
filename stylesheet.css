@@ -1,10 +1,12 @@
 body {
     text-align: center;
     font-family:'Courier New', Courier, monospace;
+    background-color: rgb(234, 244, 252);
 }
 
 canvas {
     border: 2px solid black;
     border-radius: 10px;
     margin-top: 10px;
+    background-color: white;
 }
